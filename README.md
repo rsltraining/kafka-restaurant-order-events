@@ -136,15 +136,3 @@ docker compose down
 
 `docker compose down -v` also removes the local Kafka data volume and topic data.
 
-## Screen recording guide
-
-Record a short terminal demo with these windows or tabs visible:
-
-1. Show `docker compose ps`, the topic creation/description (three partitions), and the three consumer group IDs.
-2. Start the three consumers and show each reporting its own group.
-3. Produce two orders for `RESTAURANT-101` and one for `RESTAURANT-102`. Show producer metadata: the two `RESTAURANT-101` events must share a partition. Show all three consumer logs processing the events independently.
-4. Stop Inventory with `docker compose stop inventory`, produce a new order, and show Kitchen and Notifications process it while Inventory is stopped.
-5. Start Inventory again and show it process the pending order from its committed offset.
-6. Stop Kitchen, run the offset reset command to `--to-earliest`, start Kitchen, and show old orders replaying. Show that the other services are not reset.
-
-Keep the demo concise and make sure order keys, partition numbers, group names, stopped/restarted service, and replayed records are readable. The recording file is intentionally left for the trainee to capture.
