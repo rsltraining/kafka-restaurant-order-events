@@ -135,4 +135,3 @@ docker compose down
 ```
 
 `docker compose down -v` also removes the local Kafka data volume and topic data.
-
